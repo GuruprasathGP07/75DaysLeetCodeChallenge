@@ -1,12 +1,14 @@
 class Solution {
 public:
     int rob(vector<int>& nums) {
-        int pre1=0,pre2=0;
-        for(int i=0;i<nums.size();i++){
-            int temp=max(pre1,pre2+nums[i]);
-            pre2=pre1;
-            pre1=temp;
-        }
-        return pre1;
+        vector<int>dp(nums.size()+1,-1);
+        return maxrob(0,nums,dp);
+    }
+    int maxrob(int i,vector<int>&nums,vector<int>&dp){
+        if(i>=nums.size()) return 0;
+        if(dp[i]!=-1) return dp[i];
+        int rob=nums[i]+maxrob(i+2,nums,dp);
+        int notrob=maxrob(i+1,nums,dp);
+        return dp[i]=max(rob,notrob);
     }
 };
